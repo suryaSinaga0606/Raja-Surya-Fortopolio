@@ -150,10 +150,9 @@ document.addEventListener('DOMContentLoaded', function () {
     /* ---------- Typing effect (hero title) ---------- */
     var typingEl = document.getElementById('typing');
     var roles = [
-        'Web Developer',
-        'Backend',
-        'Front End',
-        'Fullstack Developer'
+        'Full Stack Web Developer',
+        'Web Application Developer',
+        'Laravel & React Developer'
     ];
     var roleIndex = 0;
     var charIndex = roles[0].length;
@@ -247,6 +246,37 @@ document.addEventListener('DOMContentLoaded', function () {
                     var show = filter === 'all' || group.getAttribute('data-category') === filter;
                     group.classList.toggle('hidden-group', !show);
                 });
+            }
+        });
+    });
+
+    
+    /* ---------- Project Category Filter controls ---------- */
+    var projectFilters = document.querySelectorAll('.project-filter');
+    var allProjectCards = document.querySelectorAll('.project-card');
+    projectFilters.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var filter = btn.getAttribute('data-filter');
+            projectFilters.forEach(function (b) {
+                var active = b === btn;
+                b.classList.toggle('bg-indigo-600', active);
+                b.classList.toggle('border-indigo-600', active);
+                b.classList.toggle('text-white', active);
+                b.classList.toggle('border-slate-700', !active);
+                b.classList.toggle('text-slate-400', !active);
+            });
+
+            allProjectCards.forEach(function (card) {
+                var show = filter === 'all' || card.getAttribute('data-category') === filter;
+                card.style.display = show ? '' : 'none';
+                if (show) {
+                    card.style.opacity = '1';
+                    card.style.visibility = 'visible';
+                }
+            });
+
+            if (typeof ScrollTrigger !== 'undefined') {
+                ScrollTrigger.refresh();
             }
         });
     });

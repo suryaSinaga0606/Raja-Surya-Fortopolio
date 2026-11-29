@@ -49,7 +49,7 @@ Web_Portofolio/
 │   │
 │   └── documents/                             # Dokumen resmi
 │       └── cv/                                # Berkas Curriculum Vitae (PDF)
-│           └── CV_Raja Surya Sinaga.pdf       # CV asli & terbaru (terhubung ke tombol Download CV)
+│           └── Raja Surya Sinaga_CV.pdf       # CV asli & terbaru (terhubung ke tombol Download CV)
 │
 └── README.md                                  # Dokumentasi project
 ```
@@ -71,8 +71,8 @@ Web_Portofolio/
 ## 📄 Lokasi Berkas Utama
 
 - **File CV Utama:**  
-  `assets/documents/cv/CV_Raja Surya Sinaga.pdf`  
-  *(Dihubungkan ke seluruh tombol "Download CV" di Navbar dan Hero dengan atribut `download="CV_Raja_Surya_Sinaga.pdf"`)*.
+  `assets/documents/cv/Raja Surya Sinaga_CV.pdf`  
+  *(Dihubungkan ke seluruh tombol "Download CV" di Navbar, Hero, dan Footer dengan atribut `download="Raja Surya Sinaga_CV.pdf"`)*.
 - **Gambar Proyek:**  
   `assets/images/projects/`
 - **Sertifikat IT & Bahasa:**  
