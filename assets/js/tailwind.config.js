@@ -1,6 +1,7 @@
 /* ==========================================================================
    Raja Surya Sinaga — Personal Portfolio
    Tailwind CSS Play CDN Configuration (assets/js/tailwind.config.js)
+   Theme: Full Stack Engineer (Obsidian + Sky Cyan #38BDF8 + Electric Blue #2563EB + Emerald #10B981)
    ========================================================================== */
 
 tailwind.config = {
@@ -8,18 +9,17 @@ tailwind.config = {
         extend: {
             colors: {
                 navy: {
-                    950: '#080D1A',
-                    900: '#0D1527',
-                    850: '#111827',
+                    950: '#09090B',
+                    900: '#0E1117',
+                    850: '#13161F',
                     800: '#1E293B',
                     700: '#334155'
                 },
                 brand: {
-                    indigo: '#4F46E5',
-                    'indigo-hover': '#4338CA',
-                    blue: '#3B82F6',
-                    cyan: '#06B6D4',
-                    violet: '#8B5CF6',
+                    blue: '#2563EB',
+                    'blue-hover': '#1D4ED8',
+                    cyan: '#38BDF8',
+                    emerald: '#10B981',
                     amber: '#F59E0B'
                 }
             },

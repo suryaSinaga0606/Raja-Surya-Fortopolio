@@ -1,35 +1,45 @@
 /* ==========================================================================
    Raja Surya Sinaga — Personal Portfolio
    High-End Interactive Engineering Stylesheet (assets/css/style.css)
-   Theme: Deep Midnight Navy & Indigo Glow
+   Theme: Full Stack Engineer — Obsidian (#09090B / #0E1117 / #13161F)
+          Primary Accent: Sky Cyan (#38BDF8) & Electric Blue (#2563EB)
+          Secondary Accent: Emerald Green (#10B981)
    ========================================================================== */
 
-/* Deep Midnight Navy Design Tokens */
+/* Obsidian & Layered Surface Design Tokens */
 :root {
-    --bg-base: #080D1A;
-    --surface-card: #0D1527;
-    --surface-card-elevated: #111C35;
-    --border-subtle: rgba(59, 130, 246, 0.15);
-    --border-highlight: rgba(99, 102, 241, 0.4);
-    --glow-primary: rgba(99, 102, 241, 0.25);
-    --glow-accent: rgba(59, 130, 246, 0.2);
-    --accent-indigo: #6366F1;
-    --accent-blue: #3B82F6;
-    --accent-cyan: #06B6D4;
+    --bg-base: #09090B;
+    --bg-alt: #0E1117;
+    --surface-card: #13161F;
+    --surface-card-elevated: #181C28;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-highlight: rgba(56, 189, 248, 0.42);
+    --glow-primary: rgba(37, 99, 235, 0.25);
+    --glow-accent: rgba(56, 189, 248, 0.28);
+    --accent-blue: #2563EB;
+    --accent-cyan: #38BDF8;
+    --accent-emerald: #10B981;
     --accent-amber: #F59E0B;
+    --text-primary: #F8FAFC;
+    --text-secondary: #94A3B8;
 }
 
 html {
     background-color: var(--bg-base);
-    color: #F8FAFC;
+    color: var(--text-primary);
     color-scheme: dark;
 }
 
 body {
     background-color: var(--bg-base);
-    color: #94A3B8;
+    color: var(--text-secondary);
     font-family: 'DM Sans', sans-serif;
     overflow-x: hidden;
+}
+
+html.modal-scroll-lock,
+body.modal-scroll-lock {
+    overflow: hidden !important;
 }
 
 /* Headings font Sora */
@@ -42,7 +52,7 @@ h6,
 .font-heading {
     font-family: 'Sora', sans-serif;
     letter-spacing: -0.025em;
-    color: #F8FAFC;
+    color: var(--text-primary);
 }
 
 /* Monospace font JetBrains Mono */
@@ -66,24 +76,30 @@ pre,
     visibility: visible;
 }
 
-/* Subtle Engineering Grid background */
-.bg-grid {
+/* Ultra-Subtle Masked Grid Background (Hero Section ONLY) */
+.hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
     background-image:
-        linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
     background-size: 40px 40px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black 30%, transparent 100%);
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black 30%, transparent 100%);
 }
 
-/* Vibrant Gradient Text */
+/* Vibrant Full Stack Engineer Gradient Text (Electric Blue -> Sky Cyan) */
 .text-gradient {
-    background: linear-gradient(135deg, #818cf8 0%, #60a5fa 50%, #22d3ee 100%);
+    background: linear-gradient(135deg, #38BDF8 0%, #60A5FA 48%, #2563EB 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
 }
 
 .text-gradient-cyan {
-    background: linear-gradient(135deg, #38BDF8 0%, #22D3EE 50%, #818CF8 100%);
+    background: linear-gradient(135deg, #38BDF8 0%, #0EA5E9 55%, #2563EB 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -100,56 +116,78 @@ pre,
 
 .glass-card:hover {
     border-color: var(--border-highlight);
-    box-shadow: 0 10px 30px -10px var(--glow-primary);
+    box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.65);
 }
 
-/* Elevated Surface & Hairline Border Card System */
+/* Elevated Layered Card System (#13161F + subtle white hairline border) */
 .card-hairline {
-    background-color: #0D1527;
-    border: 1px solid rgba(59, 130, 246, 0.2);
+    background-color: var(--surface-card);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 1rem;
-    box-shadow: 0 4px 20px -2px rgba(8, 13, 26, 0.5);
+    box-shadow: 0 6px 24px -4px rgba(0, 0, 0, 0.5);
     transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .card-hairline:hover {
-    border-color: rgba(99, 102, 241, 0.4);
-    box-shadow: 0 10px 30px -5px rgba(99, 102, 241, 0.2);
+    border-color: rgba(56, 189, 248, 0.35);
+    box-shadow: 0 14px 36px -8px rgba(0, 0, 0, 0.65);
+}
+
+.bento-card,
+.skill-group,
+.project-card,
+.exp-card,
+.contact-card {
+    background-color: var(--surface-card) !important;
+    border-color: rgba(255, 255, 255, 0.08);
 }
 
 .bento-card {
-    background-color: #0D1527;
-    border: 1px solid rgba(59, 130, 246, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 1rem;
     position: relative;
     overflow: hidden;
     transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.bento-card:hover {
-    border-color: rgba(99, 102, 241, 0.45);
-    transform: translateY(-2px);
-    box-shadow: 0 12px 35px -8px rgba(99, 102, 241, 0.25);
+@media (hover: hover) and (pointer: fine) {
+    .bento-card:hover {
+        border-color: rgba(56, 189, 248, 0.4);
+        transform: translateY(-2px);
+        box-shadow: 0 14px 36px -8px rgba(0, 0, 0, 0.65);
+    }
 }
 
-/* Primary Button: Gradient Indigo to Blue */
+/* Disable hover visual shifts on touch / mobile devices */
+@media (hover: none), (pointer: coarse) {
+    .glass-card:hover,
+    .card-hairline:hover,
+    .bento-card:hover,
+    .project-card:hover {
+        transform: none !important;
+    }
+}
+
+/* Primary Button: Electric Blue (#2563EB) to Sky Cyan (#38BDF8) */
 .btn-primary {
-    background: linear-gradient(135deg, #4F46E5 0%, #3B82F6 100%) !important;
+    background: linear-gradient(135deg, #2563EB 0%, #0EA5E9 60%, #38BDF8 100%) !important;
     color: #FFFFFF !important;
     font-weight: 600;
     transition: all 0.25s ease;
-    box-shadow: 0 4px 14px 0 rgba(79, 70, 229, 0.35);
+    box-shadow: 0 6px 20px -4px rgba(37, 99, 235, 0.45);
 }
 
 .btn-primary:hover {
-    background: linear-gradient(135deg, #4338CA 0%, #2563EB 100%) !important;
+    background: linear-gradient(135deg, #1D4ED8 0%, #0284C7 55%, #38BDF8 100%) !important;
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px 0 rgba(79, 70, 229, 0.5);
+    box-shadow: 0 10px 26px -4px rgba(56, 189, 248, 0.45);
 }
 
-/* Active Navigation Link */
+/* Active Navigation Link (Sky Cyan #38BDF8 Pill & Electric Blue -> Cyan Underline) */
 .nav-link.active {
-    color: #818CF8;
+    color: #38BDF8;
+    background-color: rgba(56, 189, 248, 0.12);
+    border-radius: 0.5rem;
 }
 
 .nav-link.active::after {
@@ -164,7 +202,7 @@ pre,
     bottom: 0.25rem;
     height: 2px;
     border-radius: 2px;
-    background: linear-gradient(90deg, #6366F1, #06B6D4);
+    background: linear-gradient(90deg, #2563EB, #38BDF8);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -209,31 +247,369 @@ pre,
     display: none;
 }
 
-/* Custom Scrollbar */
+/* Custom Page Scrollbar (Obsidian) */
 ::-webkit-scrollbar {
     width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-    background: #080D1A;
+    background: #09090B;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #1E293B;
+    background: #27272A;
     border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #334155;
+    background: rgba(56, 189, 248, 0.45);
 }
 
-/* Reading Progress Bar */
+/* Reading Progress Bar (Electric Blue #2563EB -> Sky Cyan #38BDF8) */
 #scroll-progress {
     position: fixed;
     top: 0;
     left: 0;
-    height: 3px;
-    width: 0%;
-    background: linear-gradient(90deg, #6366F1, #3B82F6, #06B6D4);
+    height: 2.5px;
+    width: 100%;
+    background: linear-gradient(90deg, #2563EB 0%, #0EA5E9 55%, #38BDF8 100%);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
     z-index: 100;
+    pointer-events: none;
+}
+
+/* Smooth Blinking Caret for Typing Role Text (Sky Cyan -> Electric Blue) */
+.caret::after {
+    content: '';
+    display: inline-block;
+    width: 2.5px;
+    height: 0.92em;
+    margin-left: 4px;
+    vertical-align: -0.1em;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #38BDF8 0%, #2563EB 100%);
+    animation: caret-blink 0.85s ease-in-out infinite;
+}
+
+@keyframes caret-blink {
+    0%, 45% { opacity: 1; }
+    55%, 100% { opacity: 0; }
+}
+
+/* Hero Ambient Radial Spotlight Glow (Clean Cyan-Blue #38BDF8 on #09090B, Desktop Only) */
+#hero-spotlight {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+#hero-spotlight-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 680px;
+    height: 680px;
+    border-radius: 9999px;
+    background: radial-gradient(
+        circle,
+        rgba(56, 189, 248, 0.16) 0%,
+        rgba(37, 99, 235, 0.11) 34%,
+        rgba(56, 189, 248, 0.035) 58%,
+        transparent 72%
+    );
+    transform: translate3d(-50%, -50%, 0);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    will-change: transform, opacity;
+}
+
+@media (hover: none), (pointer: coarse) {
+    #hero-spotlight {
+        display: none;
+    }
+}
+
+/* Profile Card 3D Tilt, Specular Glare & Clean Cyan-Blue Ring (#38BDF8) */
+#profile-frame {
+    transform-style: preserve-3d;
+    will-change: transform;
+    background-color: #13161F;
+    border-color: rgba(56, 189, 248, 0.4);
+    box-shadow:
+        0 0 0 1px rgba(56, 189, 248, 0.2),
+        0 0 40px -8px rgba(56, 189, 248, 0.36),
+        0 24px 50px -12px rgba(0, 0, 0, 0.85);
+}
+
+.profile-glare {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    background: radial-gradient(
+        circle 300px at var(--glare-x, 50%) var(--glare-y, 50%),
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(56, 189, 248, 0.16) 35%,
+        transparent 70%
+    );
+    mix-blend-mode: screen;
+}
+
+@media (hover: none), (pointer: coarse) {
+    .profile-glare {
+        display: none;
+    }
+}
+
+/* Cursor-Following Border Spotlight Hover (Pure Sky Cyan #38BDF8 & Electric Blue #2563EB on #13161F) */
+.spotlight-card {
+    position: relative;
+    overflow: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .spotlight-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: radial-gradient(
+            360px circle at var(--spot-x, -300px) var(--spot-y, -300px),
+            rgba(56, 189, 248, 0.10) 0%,
+            rgba(37, 99, 235, 0.05) 45%,
+            transparent 75%
+        );
+        opacity: 0;
+        transition: opacity 0.35s ease;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .spotlight-card::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 1.5px;
+        background: radial-gradient(
+            260px circle at var(--spot-x, -300px) var(--spot-y, -300px),
+            rgba(56, 189, 248, 0.95) 0%,
+            rgba(37, 99, 235, 0.7) 40%,
+            transparent 72%
+        );
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        mask-composite: exclude;
+        opacity: 0;
+        transition: opacity 0.35s ease;
+        pointer-events: none;
+        z-index: 30;
+    }
+
+    .spotlight-card:hover::before,
+    .spotlight-card:hover::after {
+        opacity: 1;
+    }
+}
+
+/* Project Screenshot Subtle Slow Zoom-in (scale 1.04) */
+.project-card .project-screenshot {
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .project-card:hover .project-screenshot {
+        transform: scale(1.04);
+    }
+}
+
+/* Magnetic CTA Buttons */
+.magnetic-btn {
+    will-change: transform;
+}
+
+/* Infinite Tech Stack Marquee (Between Hero & About Me) */
+.tech-marquee-wrap {
+    position: relative;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+.tech-marquee-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    animation: tech-marquee-scroll 34s linear infinite;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .tech-marquee-wrap:hover .tech-marquee-track {
+        animation-play-state: paused;
+    }
+}
+
+@keyframes tech-marquee-scroll {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+/* Experience Vertical Timeline Fill (Electric Blue -> Sky Cyan) & Illuminated Nodes */
+#timeline-cable-fill {
+    transform-origin: top center;
+    transform: scaleY(0);
+    will-change: transform;
+    background: linear-gradient(180deg, #2563EB 0%, #0EA5E9 50%, #38BDF8 100%);
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+}
+
+.timeline-node {
+    transition: border-color 0.45s ease, box-shadow 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.timeline-node .timeline-node-dot {
+    transition: background-color 0.45s ease, box-shadow 0.45s ease, transform 0.45s ease;
+}
+
+.timeline-node.is-active {
+    border-color: #38BDF8 !important;
+    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.22), 0 0 22px rgba(56, 189, 248, 0.65);
+    transform: translateX(-50%) scale(1.1);
+}
+
+.timeline-node.is-active .timeline-node-dot {
+    background-color: #38BDF8 !important;
+    box-shadow: 0 0 10px #38BDF8;
+    transform: scale(1.2);
+}
+
+/* ==========================================================================
+   Floating Glass Navbar (Obsidian Glass, backdrop-filter: blur(12px))
+   ========================================================================== */
+#navbar {
+    padding: 0;
+    transition: padding 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#navbar .nav-glass-shell {
+    background-color: rgba(9, 9, 11, 0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid transparent;
+    border-bottom-color: rgba(255, 255, 255, 0.06);
+    border-radius: 0;
+    transition: background-color 0.35s ease, border-color 0.35s ease, border-radius 0.35s ease, box-shadow 0.35s ease;
+}
+
+#navbar.navbar-floating {
+    padding: 0.65rem 1rem 0;
+}
+
+#navbar.navbar-floating .nav-glass-shell {
+    background-color: rgba(14, 17, 23, 0.84);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(56, 189, 248, 0.16);
+    border-radius: 1rem;
+    box-shadow: 0 14px 36px -8px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+}
+
+/* ==========================================================================
+   Project Description Line Clamp & Detail Modal Smooth Scrollbar
+   ========================================================================== */
+.line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+#project-modal {
+    opacity: 0;
+    overscroll-behavior: contain;
+    transition: opacity 0.25s ease;
+}
+
+#project-modal.modal-open {
+    opacity: 1;
+}
+
+#project-modal .project-modal-panel {
+    background-color: #13161F;
+    border-color: rgba(56, 189, 248, 0.18);
+    transform: translateY(16px) scale(0.96);
+    opacity: 0;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(56, 189, 248, 0.35) #0E1117;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+#project-modal.modal-open .project-modal-panel {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+/* Sleek Custom Scrollbar inside Project Detail Modal (Cyan-Blue Accent) */
+#project-modal .project-modal-panel::-webkit-scrollbar {
+    width: 6px;
+}
+
+#project-modal .project-modal-panel::-webkit-scrollbar-track {
+    background: #0E1117;
+    border-radius: 0 1rem 1rem 0;
+}
+
+#project-modal .project-modal-panel::-webkit-scrollbar-thumb {
+    background: rgba(56, 189, 248, 0.32);
+    border-radius: 9999px;
+}
+
+#project-modal .project-modal-panel::-webkit-scrollbar-thumb:hover {
+    background: rgba(56, 189, 248, 0.65);
+}
+
+/* Core Stack Tile Hover Micro-Polish */
+.core-stack-tile {
+    background-color: #0E1117;
+    border-color: rgba(255, 255, 255, 0.08);
+    transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .core-stack-tile:hover {
+        transform: translateY(-2px);
+        border-color: rgba(56, 189, 248, 0.42);
+        background-color: #181C28;
+    }
+}
+
+/* Copy Email Floating Toast (Emerald #10B981 Validation) */
+#copy-toast {
+    background-color: rgba(19, 22, 31, 0.96);
+    border-color: rgba(16, 185, 129, 0.4);
+    transform: translate(-50%, 16px);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+#copy-toast.toast-visible {
+    transform: translate(-50%, 0);
+    opacity: 1;
+    pointer-events: auto;
 }
